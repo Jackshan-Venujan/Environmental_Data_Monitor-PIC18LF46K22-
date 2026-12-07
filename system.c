@@ -9,6 +9,7 @@
 #include "datetime.h"
 #include "spi.h"
 #include "file_manager.h"
+#include "logger.h"
 
 //Configuration bits
 #pragma config FOSC = INTIO67
@@ -67,5 +68,7 @@ void SYSTEM_Init(void)
     DATETIME_Init();
 
     FILE_Init();
+
+    LOGGER_Init();
 
 }

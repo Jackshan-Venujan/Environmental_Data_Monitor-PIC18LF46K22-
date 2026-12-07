@@ -10,6 +10,7 @@
 #include "sd_card.h"
 #include "file_manager.h"
 #include "csv_logger.h"
+#include "logger.h"
 
 #include <stdio.h>
 
@@ -231,6 +232,9 @@ void main(void)
         "A: Append data to test file\r\n"
         "L: Read test file\r\n"
         "V: Test CSV data logging\r\n"
+        "B: Begin automatic data logging\r\n"
+        "E: End automatic data logging\r\n"
+        "N: Display logging status\r\n"
         "\r\n"
     );
 
@@ -239,6 +243,9 @@ void main(void)
     {
         // Update software RTC continuously
         DATETIME_Update();
+
+        // Execute automatic logging task
+        LOGGER_Update();
 
         // =====================================
         // 1. Process UART commands
@@ -364,6 +371,15 @@ void main(void)
                 case 'M':
                 case 'm':
 
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Stop automatic logging first using E\r\n");
+
+                        break;
+                    }
+
+
                     monitoring = true;
 
                     lastMonitorTime = TIMER_GetMillis();
@@ -376,6 +392,15 @@ void main(void)
                 // pH calibration commands
                 case '4':
 
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Stop automatic logging first using E\r\n");
+
+                        break;
+                    }
+
+
                     monitoring = false;
 
                     PH_CapturePH4();
@@ -386,6 +411,15 @@ void main(void)
                     break;
 
                 case '7':
+
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Stop automatic logging first using E\r\n");
+
+                        break;
+                    }
+
 
                     monitoring = false;
 
@@ -398,6 +432,15 @@ void main(void)
 
                 case 'C':
                 case 'c':
+
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Stop automatic logging first using E\r\n");
+
+                        break;
+                    }
+
 
                     if (PH_ApplyCalibration())
                     {
@@ -418,6 +461,15 @@ void main(void)
                 case 'D':
                 case 'd':
 
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Stop automatic logging first using E\r\n");
+
+                        break;
+                    }
+
+
                     monitoring = false;
 
                     SOIL_CaptureDry();
@@ -430,6 +482,15 @@ void main(void)
                 case 'W':
                 case 'w':
 
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Stop automatic logging first using E\r\n");
+
+                        break;
+                    }
+
+
                     monitoring = false;
 
                     SOIL_CaptureWet();
@@ -441,6 +502,15 @@ void main(void)
 
                 case 'K':
                 case 'k':
+
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Stop automatic logging first using E\r\n");
+
+                        break;
+                    }
+
 
                     if (SOIL_ApplyCalibration())
                     {
@@ -465,6 +535,15 @@ void main(void)
 
                 case 'T':
                 case 't':
+
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Stop automatic logging first using E\r\n");
+
+                        break;
+                    }
+
                     monitoring = false;
                     settingDateTime = true;
                     dateTimeInputIndex = 0U;
@@ -494,6 +573,15 @@ void main(void)
                 // SPI communication test
                 case 'P':
                 case 'p':
+
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Stop automatic logging first using E\r\n");
+
+                        break;
+                    }
+
 
                     // Stop sensor monitoring during test
                     monitoring = false;
@@ -668,6 +756,15 @@ void main(void)
                 case 'R':
                 case 'r':
 
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Stop automatic logging first using E\r\n");
+
+                        break;
+                    }
+
+
                     monitoring = false;
 
                     if (!SD_IsInitialized())
@@ -779,6 +876,8 @@ void main(void)
 
                     monitoring = false;
 
+                    LOGGER_Stop();
+
                     fsResult = FILE_Unmount();
 
                     if (fsResult == FR_OK)
@@ -801,6 +900,15 @@ void main(void)
 
                 case 'X':
                 case 'x':
+
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Stop automatic logging first using E\r\n");
+
+                        break;
+                    }
+
 
                     monitoring = false;
 
@@ -833,6 +941,15 @@ void main(void)
                 case 'A':
                 case 'a':
 
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Stop automatic logging first using E\r\n");
+
+                        break;
+                    }
+
+
                     monitoring = false;
 
                     UART_WriteString(
@@ -862,6 +979,15 @@ void main(void)
 
                 case 'L':
                 case 'l':
+
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Stop automatic logging first using E\r\n");
+
+                        break;
+                    }
+
 
                     monitoring = false;
 
@@ -905,6 +1031,15 @@ void main(void)
                 case 'V':
                 case 'v':
 
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Stop automatic logging first using E\r\n");
+
+                        break;
+                    }
+
+
                     monitoring = false;
 
                     fsResult = CSV_Append(
@@ -929,6 +1064,76 @@ void main(void)
 
                         UART_WriteString(buffer);
                     }
+
+                    break;
+
+                case 'B':
+                case 'b':
+
+                    monitoring = false;
+
+                    fsResult = LOGGER_Start();
+
+                    if (fsResult == FR_OK)
+                    {
+                        UART_WriteString(
+                            "Automatic logging started\r\n");
+
+                        UART_WriteString(
+                            "Logging interval: 5 seconds\r\n");
+                    }
+                    else
+                    {
+                        snprintf(
+                            buffer,
+                            sizeof(buffer),
+                            "Logger start failed. Error: %u\r\n",
+                            (unsigned int)fsResult);
+
+                        UART_WriteString(buffer);
+                    }
+
+                    break;
+
+                case 'E':
+                case 'e':
+
+                    LOGGER_Stop();
+
+                    UART_WriteString(
+                        "Automatic logging stopped\r\n");
+
+                    break;
+
+                case 'N':
+                case 'n':
+
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Logger status: RUNNING\r\n");
+                    }
+                    else
+                    {
+                        UART_WriteString(
+                            "Logger status: STOPPED\r\n");
+                    }
+
+                    snprintf(
+                        buffer,
+                        sizeof(buffer),
+                        "Records saved: %lu\r\n",
+                        (unsigned long)LOGGER_GetRecordCount());
+
+                    UART_WriteString(buffer);
+
+                    snprintf(
+                        buffer,
+                        sizeof(buffer),
+                        "Last storage result: %u\r\n",
+                        (unsigned int)LOGGER_GetLastResult());
+
+                    UART_WriteString(buffer);
 
                     break;
 

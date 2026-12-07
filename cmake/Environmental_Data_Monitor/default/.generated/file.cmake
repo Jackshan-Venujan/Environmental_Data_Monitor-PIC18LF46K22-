@@ -24,6 +24,7 @@ set(Environmental_Data_Monitor_default_default_XC8_FILE_TYPE_compile
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ff.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../file_manager.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../gpio.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../../logger.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../main.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ph_sensor.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../sd_card.c"
