@@ -41,4 +41,8 @@ bool SOIL_IsCalibrated(void);
 uint16_t SOIL_GetDryADC(void);
 uint16_t SOIL_GetWetADC(void);
 
+bool SOIL_SetCalibration(
+    uint16_t dryADC,
+    uint16_t wetADC);
+
 #endif

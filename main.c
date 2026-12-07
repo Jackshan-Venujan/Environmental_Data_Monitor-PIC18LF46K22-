@@ -11,6 +11,7 @@
 #include "file_manager.h"
 #include "csv_logger.h"
 #include "logger.h"
+#include "calibration.h"
 
 #include <stdio.h>
 
@@ -235,6 +236,10 @@ void main(void)
         "B: Begin automatic data logging\r\n"
         "E: End automatic data logging\r\n"
         "N: Display logging status\r\n"
+        "J: Save calibration to EEPROM\r\n"
+        "O: Restore calibration from EEPROM\r\n"
+        "Z: Clear saved calibration\r\n"
+        "H: Display calibration status\r\n"
         "\r\n"
     );
 
@@ -1134,6 +1139,137 @@ void main(void)
                         (unsigned int)LOGGER_GetLastResult());
 
                     UART_WriteString(buffer);
+
+                    break;
+
+                case 'J':
+                case 'j':
+
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Stop logging first using E\r\n");
+
+                        break;
+                    }
+
+                    monitoring = false;
+
+                    if (CALIBRATION_Save())
+                    {
+                        UART_WriteString(
+                            "Calibration saved to EEPROM\r\n");
+                    }
+                    else
+                    {
+                        UART_WriteString(
+                            "Calibration save failed\r\n");
+                    }
+
+                    break;
+
+                case 'O':
+                case 'o':
+
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Stop logging first using E\r\n");
+
+                        break;
+                    }
+
+                    monitoring = false;
+
+                    if (CALIBRATION_Load())
+                    {
+                        UART_WriteString(
+                            "Calibration restored\r\n");
+                    }
+                    else
+                    {
+                        UART_WriteString(
+                            "No valid calibration found "
+                            "or restore failed\r\n");
+                    }
+
+                    break;
+
+                case 'Z':
+                case 'z':
+
+                    if (LOGGER_IsRunning())
+                    {
+                        UART_WriteString(
+                            "Stop logging first using E\r\n");
+
+                        break;
+                    }
+
+                    monitoring = false;
+
+                    if (CALIBRATION_Clear())
+                    {
+                        UART_WriteString(
+                            "Saved calibration cleared\r\n");
+
+                        UART_WriteString(
+                            "Reset to use default calibration\r\n");
+                    }
+                    else
+                    {
+                        UART_WriteString(
+                            "Calibration clear failed\r\n");
+                    }
+
+                    break;
+
+                case 'H':
+                case 'h':
+
+                    UART_WriteString(
+                        "\r\n===== CALIBRATION STATUS =====\r\n");
+
+                    if (PH_IsCalibrated())
+                    {
+                        UART_WriteString(
+                            "pH: CALIBRATED\r\n");
+                    }
+                    else
+                    {
+                        UART_WriteString(
+                            "pH: NOT CALIBRATED\r\n");
+                    }
+
+                    if (SOIL_IsCalibrated())
+                    {
+                        UART_WriteString(
+                            "Soil: CALIBRATED\r\n");
+                    }
+                    else
+                    {
+                        UART_WriteString(
+                            "Soil: NOT CALIBRATED\r\n");
+                    }
+
+                    snprintf(
+                        buffer,
+                        sizeof(buffer),
+                        "Soil dry ADC: %u\r\n",
+                        (unsigned int)SOIL_GetDryADC());
+
+                    UART_WriteString(buffer);
+
+                    snprintf(
+                        buffer,
+                        sizeof(buffer),
+                        "Soil wet ADC: %u\r\n",
+                        (unsigned int)SOIL_GetWetADC());
+
+                    UART_WriteString(buffer);
+
+                    UART_WriteString(
+                        "==============================\r\n");
 
                     break;
 

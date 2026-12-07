@@ -37,4 +37,8 @@ bool PH_IsCalibrated(void);
 float PH_GetSlope(void);
 float PH_GetOffset(void);
 
+bool PH_SetCalibration(
+    float slope,
+    float offset);
+
 #endif

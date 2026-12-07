@@ -19,6 +19,8 @@
       <itemPath>file_manager.h</itemPath>
       <itemPath>csv_logger.h</itemPath>
       <itemPath>logger.h</itemPath>
+      <itemPath>eeprom.h</itemPath>
+      <itemPath>calibration.h</itemPath>
       <itemPath>../../OneDrive/Desktop/boffo systems/ff16/source/diskio.h</itemPath>
       <itemPath>../../OneDrive/Desktop/boffo systems/ff16/source/ff.h</itemPath>
       <itemPath>../../OneDrive/Desktop/boffo systems/ff16/source/ffconf.h</itemPath>
@@ -45,6 +47,8 @@
       <itemPath>file_manager.c</itemPath>
       <itemPath>csv_logger.c</itemPath>
       <itemPath>logger.c</itemPath>
+      <itemPath>eeprom.c</itemPath>
+      <itemPath>calibration.c</itemPath>
       <itemPath>../../OneDrive/Desktop/boffo systems/ff16/source/diskio.c</itemPath>
       <itemPath>../../OneDrive/Desktop/boffo systems/ff16/source/ff.c</itemPath>
     </logicalFolder>

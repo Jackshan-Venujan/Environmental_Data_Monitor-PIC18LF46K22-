@@ -7,6 +7,12 @@
 },
 {
   "directory": "C:/Users/H.S.Thishon/MPLABXProjects/Environmental_Data_Monitor.X/_build/Environmental_Data_Monitor/default",
+  "command": "c:\\PROGRA~1\\MICROC~1\\xc8\\v2.45\\bin\\xc8-cc.exe -DXPRJ_default=default -D__18LF46K22__ -D__DEBUG=1 -D__MPLAB_DEBUGGER_SIMULATOR=1 -IC:\\Users\\H.S.Thishon\\MPLABXProjects\\Environmental_Data_Monitor.X\\cmake\\Environmental_Data_Monitor\\default\\..\\..\\.. -c -mcpu=18LF46K22 -mdfp=C:/Users/H.S.Thishon/.mchp_packs/Microchip/PIC18F-K_DFP/1.11.281/xc8 -fno-short-double -fno-short-float -memi=wordwrite -O0 -fasmfile -maddrqual=ignore -mwarn=-3 -Wa,-a -msummary=-psect,-class,+mem,-hex,-file -ginhx32 -Wl,--data-init -mno-keep-startup -mno-download -mno-default-config-bits -std=c99 -gdwarf-3 -mstack=compiled:auto:auto:auto -o CMakeFiles\\Environmental_Data_Monitor_default_default_XC8_compile.dir\\06c5d3ca278044e9bdc3c6772dca7203\\calibration.c.p1 -c C:\\Users\\H.S.Thishon\\MPLABXProjects\\Environmental_Data_Monitor.X\\calibration.c",
+  "file": "C:\\Users\\H.S.Thishon\\MPLABXProjects\\Environmental_Data_Monitor.X\\calibration.c",
+  "output": "CMakeFiles\\Environmental_Data_Monitor_default_default_XC8_compile.dir\\06c5d3ca278044e9bdc3c6772dca7203\\calibration.c.p1"
+},
+{
+  "directory": "C:/Users/H.S.Thishon/MPLABXProjects/Environmental_Data_Monitor.X/_build/Environmental_Data_Monitor/default",
   "command": "c:\\PROGRA~1\\MICROC~1\\xc8\\v2.45\\bin\\xc8-cc.exe -DXPRJ_default=default -D__18LF46K22__ -D__DEBUG=1 -D__MPLAB_DEBUGGER_SIMULATOR=1 -IC:\\Users\\H.S.Thishon\\MPLABXProjects\\Environmental_Data_Monitor.X\\cmake\\Environmental_Data_Monitor\\default\\..\\..\\.. -c -mcpu=18LF46K22 -mdfp=C:/Users/H.S.Thishon/.mchp_packs/Microchip/PIC18F-K_DFP/1.11.281/xc8 -fno-short-double -fno-short-float -memi=wordwrite -O0 -fasmfile -maddrqual=ignore -mwarn=-3 -Wa,-a -msummary=-psect,-class,+mem,-hex,-file -ginhx32 -Wl,--data-init -mno-keep-startup -mno-download -mno-default-config-bits -std=c99 -gdwarf-3 -mstack=compiled:auto:auto:auto -o CMakeFiles\\Environmental_Data_Monitor_default_default_XC8_compile.dir\\06c5d3ca278044e9bdc3c6772dca7203\\csv_logger.c.p1 -c C:\\Users\\H.S.Thishon\\MPLABXProjects\\Environmental_Data_Monitor.X\\csv_logger.c",
   "file": "C:\\Users\\H.S.Thishon\\MPLABXProjects\\Environmental_Data_Monitor.X\\csv_logger.c",
   "output": "CMakeFiles\\Environmental_Data_Monitor_default_default_XC8_compile.dir\\06c5d3ca278044e9bdc3c6772dca7203\\csv_logger.c.p1"
@@ -28,6 +34,12 @@
   "command": "c:\\PROGRA~1\\MICROC~1\\xc8\\v2.45\\bin\\xc8-cc.exe -DXPRJ_default=default -D__18LF46K22__ -D__DEBUG=1 -D__MPLAB_DEBUGGER_SIMULATOR=1 -IC:\\Users\\H.S.Thishon\\MPLABXProjects\\Environmental_Data_Monitor.X\\cmake\\Environmental_Data_Monitor\\default\\..\\..\\.. -c -mcpu=18LF46K22 -mdfp=C:/Users/H.S.Thishon/.mchp_packs/Microchip/PIC18F-K_DFP/1.11.281/xc8 -fno-short-double -fno-short-float -memi=wordwrite -O0 -fasmfile -maddrqual=ignore -mwarn=-3 -Wa,-a -msummary=-psect,-class,+mem,-hex,-file -ginhx32 -Wl,--data-init -mno-keep-startup -mno-download -mno-default-config-bits -std=c99 -gdwarf-3 -mstack=compiled:auto:auto:auto -o CMakeFiles\\Environmental_Data_Monitor_default_default_XC8_compile.dir\\06c5d3ca278044e9bdc3c6772dca7203\\diskio.c.p1 -c C:\\Users\\H.S.Thishon\\MPLABXProjects\\Environmental_Data_Monitor.X\\diskio.c",
   "file": "C:\\Users\\H.S.Thishon\\MPLABXProjects\\Environmental_Data_Monitor.X\\diskio.c",
   "output": "CMakeFiles\\Environmental_Data_Monitor_default_default_XC8_compile.dir\\06c5d3ca278044e9bdc3c6772dca7203\\diskio.c.p1"
+},
+{
+  "directory": "C:/Users/H.S.Thishon/MPLABXProjects/Environmental_Data_Monitor.X/_build/Environmental_Data_Monitor/default",
+  "command": "c:\\PROGRA~1\\MICROC~1\\xc8\\v2.45\\bin\\xc8-cc.exe -DXPRJ_default=default -D__18LF46K22__ -D__DEBUG=1 -D__MPLAB_DEBUGGER_SIMULATOR=1 -IC:\\Users\\H.S.Thishon\\MPLABXProjects\\Environmental_Data_Monitor.X\\cmake\\Environmental_Data_Monitor\\default\\..\\..\\.. -c -mcpu=18LF46K22 -mdfp=C:/Users/H.S.Thishon/.mchp_packs/Microchip/PIC18F-K_DFP/1.11.281/xc8 -fno-short-double -fno-short-float -memi=wordwrite -O0 -fasmfile -maddrqual=ignore -mwarn=-3 -Wa,-a -msummary=-psect,-class,+mem,-hex,-file -ginhx32 -Wl,--data-init -mno-keep-startup -mno-download -mno-default-config-bits -std=c99 -gdwarf-3 -mstack=compiled:auto:auto:auto -o CMakeFiles\\Environmental_Data_Monitor_default_default_XC8_compile.dir\\06c5d3ca278044e9bdc3c6772dca7203\\eeprom.c.p1 -c C:\\Users\\H.S.Thishon\\MPLABXProjects\\Environmental_Data_Monitor.X\\eeprom.c",
+  "file": "C:\\Users\\H.S.Thishon\\MPLABXProjects\\Environmental_Data_Monitor.X\\eeprom.c",
+  "output": "CMakeFiles\\Environmental_Data_Monitor_default_default_XC8_compile.dir\\06c5d3ca278044e9bdc3c6772dca7203\\eeprom.c.p1"
 },
 {
   "directory": "C:/Users/H.S.Thishon/MPLABXProjects/Environmental_Data_Monitor.X/_build/Environmental_Data_Monitor/default",

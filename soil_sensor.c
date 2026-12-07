@@ -237,3 +237,41 @@ uint16_t SOIL_GetWetADC(void)
 {
     return soilWetADC;
 }
+
+bool SOIL_SetCalibration(
+    uint16_t dryADC,
+    uint16_t wetADC)
+{
+    uint16_t difference;
+
+    // Validate ADC range
+    if ((dryADC > ADC_MAX_VALUE) ||
+        (wetADC > ADC_MAX_VALUE))
+    {
+        return false;
+    }
+
+    // Calculate absolute difference
+    if (dryADC >= wetADC)
+    {
+        difference = dryADC - wetADC;
+    }
+    else
+    {
+        difference = wetADC - dryADC;
+    }
+
+    // Reject invalid calibration
+    if (difference < 10U)
+    {
+        return false;
+    }
+
+    soilDryADC = dryADC;
+
+    soilWetADC = wetADC;
+
+    soilCalibrated = true;
+
+    return true;
+}

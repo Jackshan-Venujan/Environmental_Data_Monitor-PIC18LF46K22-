@@ -10,6 +10,8 @@
 #include "spi.h"
 #include "file_manager.h"
 #include "logger.h"
+#include "eeprom.h"
+#include "calibration.h"
 
 //Configuration bits
 #pragma config FOSC = INTIO67
@@ -70,5 +72,9 @@ void SYSTEM_Init(void)
     FILE_Init();
 
     LOGGER_Init();
+
+    EEPROM_Init();
+
+    CALIBRATION_Init();
 
 }

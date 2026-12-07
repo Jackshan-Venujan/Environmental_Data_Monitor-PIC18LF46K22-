@@ -230,3 +230,36 @@ float PH_GetOffset(void)
 {
     return phOffset;
 }
+
+bool PH_SetCalibration(
+    float slope,
+    float offset)
+{
+    // Reject unreasonable or invalid values
+    if (!(slope >= -100.0f &&
+          slope <= 100.0f))
+    {
+        return false;
+    }
+
+    if (!(offset >= -100.0f &&
+          offset <= 100.0f))
+    {
+        return false;
+    }
+
+    // Reject zero or near-zero slope
+    if ((slope > -0.01f) &&
+        (slope < 0.01f))
+    {
+        return false;
+    }
+
+    phSlope = slope;
+
+    phOffset = offset;
+
+    phCalibrated = true;
+
+    return true;
+}

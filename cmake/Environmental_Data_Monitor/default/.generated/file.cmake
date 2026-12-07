@@ -17,10 +17,12 @@ endforeach()
 
 set(Environmental_Data_Monitor_default_default_XC8_FILE_TYPE_compile
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../adc.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../../calibration.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../csv_logger.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../datetime.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../dht11.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../diskio.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../../eeprom.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../ff.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../file_manager.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../gpio.c"
