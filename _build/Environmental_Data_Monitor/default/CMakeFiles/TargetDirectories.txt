@@ -1,0 +1,4 @@
+C:/Users/H.S.Thishon/MPLABXProjects/Environmental_Data_Monitor.X/_build/Environmental_Data_Monitor/default/CMakeFiles/Environmental_Data_Monitor_default_default_XC8_compile.dir
+C:/Users/H.S.Thishon/MPLABXProjects/Environmental_Data_Monitor.X/_build/Environmental_Data_Monitor/default/CMakeFiles/Environmental_Data_Monitor_default_image_Io9PUcOR.dir
+C:/Users/H.S.Thishon/MPLABXProjects/Environmental_Data_Monitor.X/_build/Environmental_Data_Monitor/default/CMakeFiles/edit_cache.dir
+C:/Users/H.S.Thishon/MPLABXProjects/Environmental_Data_Monitor.X/_build/Environmental_Data_Monitor/default/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,20 @@
+# MPLAB X generated build and debug output
+/build/
+/dist/
+/debug/
+
+# User-specific MPLAB X project settings
+/nbproject/private/
+
+# Documentation
+/README.md
+
+# Generated compiler and firmware output
+*.i
+*.d
+*.p1
+*.elf
+*.hex
+*.map
+*.lst
+*.o
