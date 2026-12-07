@@ -113,6 +113,6 @@ SD_Status_t SD_WriteSector(
     const uint8_t *buffer);
 
 // Temporary simulator test
-void SD_AddressTest(void);
+// SD_AddressTest();void SD_AddressTest(void);
 
 #endif

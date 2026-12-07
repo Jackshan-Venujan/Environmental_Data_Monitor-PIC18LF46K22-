@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=system.c main.c gpio.c adc.c uart.c ph_sensor.c soil_sensor.c dht11.c timer.c datetime.c spi.c sd_card.c
+SOURCEFILES_QUOTED_IF_SPACED=system.c main.c gpio.c adc.c uart.c ph_sensor.c soil_sensor.c dht11.c timer.c datetime.c spi.c sd_card.c "../../OneDrive/Desktop/boffo systems/ff16/source/diskio.c" "../../OneDrive/Desktop/boffo systems/ff16/source/ff.c"
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/system.p1 ${OBJECTDIR}/main.p1 ${OBJECTDIR}/gpio.p1 ${OBJECTDIR}/adc.p1 ${OBJECTDIR}/uart.p1 ${OBJECTDIR}/ph_sensor.p1 ${OBJECTDIR}/soil_sensor.p1 ${OBJECTDIR}/dht11.p1 ${OBJECTDIR}/timer.p1 ${OBJECTDIR}/datetime.p1 ${OBJECTDIR}/spi.p1 ${OBJECTDIR}/sd_card.p1
-POSSIBLE_DEPFILES=${OBJECTDIR}/system.p1.d ${OBJECTDIR}/main.p1.d ${OBJECTDIR}/gpio.p1.d ${OBJECTDIR}/adc.p1.d ${OBJECTDIR}/uart.p1.d ${OBJECTDIR}/ph_sensor.p1.d ${OBJECTDIR}/soil_sensor.p1.d ${OBJECTDIR}/dht11.p1.d ${OBJECTDIR}/timer.p1.d ${OBJECTDIR}/datetime.p1.d ${OBJECTDIR}/spi.p1.d ${OBJECTDIR}/sd_card.p1.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/system.p1 ${OBJECTDIR}/main.p1 ${OBJECTDIR}/gpio.p1 ${OBJECTDIR}/adc.p1 ${OBJECTDIR}/uart.p1 ${OBJECTDIR}/ph_sensor.p1 ${OBJECTDIR}/soil_sensor.p1 ${OBJECTDIR}/dht11.p1 ${OBJECTDIR}/timer.p1 ${OBJECTDIR}/datetime.p1 ${OBJECTDIR}/spi.p1 ${OBJECTDIR}/sd_card.p1 ${OBJECTDIR}/_ext/416970466/diskio.p1 ${OBJECTDIR}/_ext/416970466/ff.p1
+POSSIBLE_DEPFILES=${OBJECTDIR}/system.p1.d ${OBJECTDIR}/main.p1.d ${OBJECTDIR}/gpio.p1.d ${OBJECTDIR}/adc.p1.d ${OBJECTDIR}/uart.p1.d ${OBJECTDIR}/ph_sensor.p1.d ${OBJECTDIR}/soil_sensor.p1.d ${OBJECTDIR}/dht11.p1.d ${OBJECTDIR}/timer.p1.d ${OBJECTDIR}/datetime.p1.d ${OBJECTDIR}/spi.p1.d ${OBJECTDIR}/sd_card.p1.d ${OBJECTDIR}/_ext/416970466/diskio.p1.d ${OBJECTDIR}/_ext/416970466/ff.p1.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/system.p1 ${OBJECTDIR}/main.p1 ${OBJECTDIR}/gpio.p1 ${OBJECTDIR}/adc.p1 ${OBJECTDIR}/uart.p1 ${OBJECTDIR}/ph_sensor.p1 ${OBJECTDIR}/soil_sensor.p1 ${OBJECTDIR}/dht11.p1 ${OBJECTDIR}/timer.p1 ${OBJECTDIR}/datetime.p1 ${OBJECTDIR}/spi.p1 ${OBJECTDIR}/sd_card.p1
+OBJECTFILES=${OBJECTDIR}/system.p1 ${OBJECTDIR}/main.p1 ${OBJECTDIR}/gpio.p1 ${OBJECTDIR}/adc.p1 ${OBJECTDIR}/uart.p1 ${OBJECTDIR}/ph_sensor.p1 ${OBJECTDIR}/soil_sensor.p1 ${OBJECTDIR}/dht11.p1 ${OBJECTDIR}/timer.p1 ${OBJECTDIR}/datetime.p1 ${OBJECTDIR}/spi.p1 ${OBJECTDIR}/sd_card.p1 ${OBJECTDIR}/_ext/416970466/diskio.p1 ${OBJECTDIR}/_ext/416970466/ff.p1
 
 # Source Files
-SOURCEFILES=system.c main.c gpio.c adc.c uart.c ph_sensor.c soil_sensor.c dht11.c timer.c datetime.c spi.c sd_card.c
+SOURCEFILES=system.c main.c gpio.c adc.c uart.c ph_sensor.c soil_sensor.c dht11.c timer.c datetime.c spi.c sd_card.c ../../OneDrive/Desktop/boffo systems/ff16/source/diskio.c ../../OneDrive/Desktop/boffo systems/ff16/source/ff.c
 
 
 
@@ -184,6 +184,22 @@ ${OBJECTDIR}/sd_card.p1: sd_card.c  nbproject/Makefile-${CND_CONF}.mk
 	@-${MV} ${OBJECTDIR}/sd_card.d ${OBJECTDIR}/sd_card.p1.d 
 	@${FIXDEPS} ${OBJECTDIR}/sd_card.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
 	
+${OBJECTDIR}/_ext/416970466/diskio.p1: ../../OneDrive/Desktop/boffo\ systems/ff16/source/diskio.c  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}/_ext/416970466" 
+	@${RM} ${OBJECTDIR}/_ext/416970466/diskio.p1.d 
+	@${RM} ${OBJECTDIR}/_ext/416970466/diskio.p1 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1  -mdebugger=none   -mdfp="${DFP_DIR}/xc8"  -fno-short-double -fno-short-float -memi=wordwrite -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-download -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto:auto     -o ${OBJECTDIR}/_ext/416970466/diskio.p1 "../../OneDrive/Desktop/boffo systems/ff16/source/diskio.c" 
+	@-${MV} ${OBJECTDIR}/_ext/416970466/diskio.d ${OBJECTDIR}/_ext/416970466/diskio.p1.d 
+	@${FIXDEPS} ${OBJECTDIR}/_ext/416970466/diskio.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
+	
+${OBJECTDIR}/_ext/416970466/ff.p1: ../../OneDrive/Desktop/boffo\ systems/ff16/source/ff.c  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}/_ext/416970466" 
+	@${RM} ${OBJECTDIR}/_ext/416970466/ff.p1.d 
+	@${RM} ${OBJECTDIR}/_ext/416970466/ff.p1 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1  -mdebugger=none   -mdfp="${DFP_DIR}/xc8"  -fno-short-double -fno-short-float -memi=wordwrite -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-download -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto:auto     -o ${OBJECTDIR}/_ext/416970466/ff.p1 "../../OneDrive/Desktop/boffo systems/ff16/source/ff.c" 
+	@-${MV} ${OBJECTDIR}/_ext/416970466/ff.d ${OBJECTDIR}/_ext/416970466/ff.p1.d 
+	@${FIXDEPS} ${OBJECTDIR}/_ext/416970466/ff.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
+	
 else
 ${OBJECTDIR}/system.p1: system.c  nbproject/Makefile-${CND_CONF}.mk 
 	@${MKDIR} "${OBJECTDIR}" 
@@ -280,6 +296,22 @@ ${OBJECTDIR}/sd_card.p1: sd_card.c  nbproject/Makefile-${CND_CONF}.mk
 	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -fno-short-double -fno-short-float -memi=wordwrite -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-download -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto:auto     -o ${OBJECTDIR}/sd_card.p1 sd_card.c 
 	@-${MV} ${OBJECTDIR}/sd_card.d ${OBJECTDIR}/sd_card.p1.d 
 	@${FIXDEPS} ${OBJECTDIR}/sd_card.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
+	
+${OBJECTDIR}/_ext/416970466/diskio.p1: ../../OneDrive/Desktop/boffo\ systems/ff16/source/diskio.c  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}/_ext/416970466" 
+	@${RM} ${OBJECTDIR}/_ext/416970466/diskio.p1.d 
+	@${RM} ${OBJECTDIR}/_ext/416970466/diskio.p1 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -fno-short-double -fno-short-float -memi=wordwrite -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-download -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto:auto     -o ${OBJECTDIR}/_ext/416970466/diskio.p1 "../../OneDrive/Desktop/boffo systems/ff16/source/diskio.c" 
+	@-${MV} ${OBJECTDIR}/_ext/416970466/diskio.d ${OBJECTDIR}/_ext/416970466/diskio.p1.d 
+	@${FIXDEPS} ${OBJECTDIR}/_ext/416970466/diskio.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
+	
+${OBJECTDIR}/_ext/416970466/ff.p1: ../../OneDrive/Desktop/boffo\ systems/ff16/source/ff.c  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}/_ext/416970466" 
+	@${RM} ${OBJECTDIR}/_ext/416970466/ff.p1.d 
+	@${RM} ${OBJECTDIR}/_ext/416970466/ff.p1 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -fno-short-double -fno-short-float -memi=wordwrite -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-download -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto:auto     -o ${OBJECTDIR}/_ext/416970466/ff.p1 "../../OneDrive/Desktop/boffo systems/ff16/source/ff.c" 
+	@-${MV} ${OBJECTDIR}/_ext/416970466/ff.d ${OBJECTDIR}/_ext/416970466/ff.p1.d 
+	@${FIXDEPS} ${OBJECTDIR}/_ext/416970466/ff.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
 	
 endif
 

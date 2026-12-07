@@ -111,6 +111,7 @@ static uint8_t SD_SendCommand(
 // Convert sector to command address
 // =====================================
 
+
 static bool SD_GetAddress(
     uint32_t sector,
     uint32_t *address)
@@ -147,9 +148,11 @@ static bool SD_GetAddress(
 }
 
 
+/*
 // =====================================
 // Temporary simulator address test
 // =====================================
+
 
 void SD_AddressTest(void)
 {
@@ -185,6 +188,7 @@ void SD_AddressTest(void)
     (void)sdscAddress;
     (void)sdhcAddress;
 }
+*/
 
 
 // =====================================

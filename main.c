@@ -8,6 +8,7 @@
 #include "datetime.h"
 #include "spi.h"
 #include "sd_card.h"
+#include "file_manager.h"
 
 #include <stdio.h>
 
@@ -175,15 +176,18 @@ void main(void)
     // SD card variables
     SD_Status_t sdStatus;
     SD_CardType_t sdType;
+    
+    FRESULT fsResult;
+
+    char fileReadBuffer[FILE_READ_BUFFER_SIZE];
+    UINT fileBytesRead = 0U;
 
     // Initialize microcontroller
     SYSTEM_Init();
     lastMonitorTime = TIMER_GetMillis();
     
-    SYSTEM_Init();
-    
     // Temporary simulator address test
-    SD_AddressTest();
+    //SD_AddressTest();
 
     // Temporary simulator test
     sdStatus = SD_WriteSector(0UL, sdSectorBuffer);
@@ -220,6 +224,11 @@ void main(void)
         "I: Initialize SD card\r\n"
         "Q: Check SD card status\r\n"
         "R: Read SD card sector 0\r\n"
+        "F: Mount FAT file system\r\n"
+        "U: Unmount FAT file system\r\n"
+        "X: Create and write test file\r\n"
+        "A: Append data to test file\r\n"
+        "L: Read test file\r\n"
         "\r\n"
     );
 
@@ -537,6 +546,14 @@ void main(void)
                     UART_WriteString(
                         "Initializing SD card...\r\n");
 
+                    if (FILE_IsMounted())
+                    {
+                        UART_WriteString(
+                            "Unmount file system first using U\r\n");
+
+                        break;
+                    }
+
                     sdStatus = SD_Init();
 
                     if (sdStatus == SD_OK)
@@ -719,6 +736,164 @@ void main(void)
                             sizeof(buffer),
                             "Sector read failed. Error: %u\r\n",
                             (unsigned int)sdStatus);
+
+                        UART_WriteString(buffer);
+                    }
+
+                    break;
+                    
+                    
+                // =====================================
+                // Mount FAT file system
+                // =====================================
+
+                case 'F':
+                case 'f':
+
+                    monitoring = false;
+
+                    fsResult = FILE_Mount();
+
+                    if (fsResult == FR_OK)
+                    {
+                        UART_WriteString(
+                            "File system mounted successfully\r\n");
+                    }
+                    else
+                    {
+                        snprintf(
+                            buffer,
+                            sizeof(buffer),
+                            "Mount failed. Error: %u\r\n",
+                            (unsigned int)fsResult);
+
+                        UART_WriteString(buffer);
+                    }
+
+                    break;
+
+                case 'U':
+                case 'u':
+
+                    monitoring = false;
+
+                    fsResult = FILE_Unmount();
+
+                    if (fsResult == FR_OK)
+                    {
+                        UART_WriteString(
+                            "File system unmounted\r\n");
+                    }
+                    else
+                    {
+                        snprintf(
+                            buffer,
+                            sizeof(buffer),
+                            "Unmount failed. Error: %u\r\n",
+                            (unsigned int)fsResult);
+
+                        UART_WriteString(buffer);
+                    }
+
+                    break;
+
+                case 'X':
+                case 'x':
+
+                    monitoring = false;
+
+                    UART_WriteString(
+                        "Creating test file...\r\n");
+
+                    fsResult = FILE_Write(
+                        FILE_TEST_PATH,
+                        "Environmental Data Monitor\r\n"
+                        "PIC18LF46K22\r\n");
+
+                    if (fsResult == FR_OK)
+                    {
+                        UART_WriteString(
+                            "Test file written successfully\r\n");
+                    }
+                    else
+                    {
+                        snprintf(
+                            buffer,
+                            sizeof(buffer),
+                            "Write failed. Error: %u\r\n",
+                            (unsigned int)fsResult);
+
+                        UART_WriteString(buffer);
+                    }
+
+                    break;
+
+                case 'A':
+                case 'a':
+
+                    monitoring = false;
+
+                    UART_WriteString(
+                        "Appending data...\r\n");
+
+                    fsResult = FILE_Append(
+                        FILE_TEST_PATH,
+                        "SD card append test successful\r\n");
+
+                    if (fsResult == FR_OK)
+                    {
+                        UART_WriteString(
+                            "Data appended successfully\r\n");
+                    }
+                    else
+                    {
+                        snprintf(
+                            buffer,
+                            sizeof(buffer),
+                            "Append failed. Error: %u\r\n",
+                            (unsigned int)fsResult);
+
+                        UART_WriteString(buffer);
+                    }
+
+                    break;
+
+                case 'L':
+                case 'l':
+
+                    monitoring = false;
+
+                    fsResult = FILE_Read(
+                        FILE_TEST_PATH,
+                        fileReadBuffer,
+                        sizeof(fileReadBuffer),
+                        &fileBytesRead);
+
+                    if (fsResult == FR_OK)
+                    {
+                        UART_WriteString(
+                            "\r\n===== FILE CONTENT =====\r\n");
+
+                        UART_WriteString(fileReadBuffer);
+
+                        UART_WriteString(
+                            "\r\n========================\r\n");
+
+                        snprintf(
+                            buffer,
+                            sizeof(buffer),
+                            "Bytes read: %u\r\n",
+                            (unsigned int)fileBytesRead);
+
+                        UART_WriteString(buffer);
+                    }
+                    else
+                    {
+                        snprintf(
+                            buffer,
+                            sizeof(buffer),
+                            "Read failed. Error: %u\r\n",
+                            (unsigned int)fsResult);
 
                         UART_WriteString(buffer);
                     }

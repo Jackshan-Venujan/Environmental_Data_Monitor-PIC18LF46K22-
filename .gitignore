@@ -2,9 +2,19 @@
 /build/
 /dist/
 /debug/
+/_build/
+/out/
+
+# Generated CMake configuration
+/cmake/**/.generated/
 
 # User-specific MPLAB X project settings
 /nbproject/private/
+/nbproject/Makefile-*.mk
+/nbproject/Makefile-genesis.properties
+
+# Local editor preferences
+/.vscode/settings.json
 
 # Documentation
 /README.md
