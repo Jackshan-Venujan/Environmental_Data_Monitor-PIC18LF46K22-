@@ -27,4 +27,19 @@
 // Maximum number of attempts to receive an SD card command response
 #define SD_RESPONSE_RETRIES     10U
 
+// =====================================
+// Final application configuration
+// =====================================
+
+// Enable temporary development commands
+#define ENABLE_TEST_COMMANDS 0
+
+// Require calibrated sensors for logging
+#define REQUIRE_CALIBRATION 1
+
+// LED blinking intervals
+#define LED_IDLE_INTERVAL_MS     1000UL
+#define LED_LOGGING_INTERVAL_MS   250UL
+#define LED_ERROR_INTERVAL_MS     100UL
+
 #endif

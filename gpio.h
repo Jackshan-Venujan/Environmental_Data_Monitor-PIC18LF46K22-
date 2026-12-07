@@ -19,4 +19,14 @@ void GPIO_Init(void);
 #define LED_TRIS TRISDbits.TRISD1
 #define LED_LAT LATDbits.LATD1
 
+// =====================================
+// Status LED control
+// =====================================
+
+#define LED_ON()     (LATDbits.LATD1 = 1)
+
+#define LED_OFF()    (LATDbits.LATD1 = 0)
+
+#define LED_TOGGLE() (LATDbits.LATD1 ^= 1)
+
 #endif

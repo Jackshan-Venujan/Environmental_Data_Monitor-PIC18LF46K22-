@@ -21,9 +21,9 @@
       <itemPath>logger.h</itemPath>
       <itemPath>eeprom.h</itemPath>
       <itemPath>calibration.h</itemPath>
-      <itemPath>../../OneDrive/Desktop/boffo systems/ff16/source/diskio.h</itemPath>
-      <itemPath>../../OneDrive/Desktop/boffo systems/ff16/source/ff.h</itemPath>
-      <itemPath>../../OneDrive/Desktop/boffo systems/ff16/source/ffconf.h</itemPath>
+      <itemPath>diskio.h</itemPath>
+      <itemPath>ff.h</itemPath>
+      <itemPath>ffconf.h</itemPath>
     </logicalFolder>
     <logicalFolder name="LinkerScript"
                    displayName="Linker Files"
@@ -49,8 +49,8 @@
       <itemPath>logger.c</itemPath>
       <itemPath>eeprom.c</itemPath>
       <itemPath>calibration.c</itemPath>
-      <itemPath>../../OneDrive/Desktop/boffo systems/ff16/source/diskio.c</itemPath>
-      <itemPath>../../OneDrive/Desktop/boffo systems/ff16/source/ff.c</itemPath>
+      <itemPath>diskio.c</itemPath>
+      <itemPath>ff.c</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -59,7 +59,7 @@
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>
-    <Elem>../../OneDrive/Desktop/boffo systems/ff16/source</Elem>
+    <Elem>.</Elem>
   </sourceRootList>
   <projectmakefile>Makefile</projectmakefile>
   <confs>
@@ -112,7 +112,7 @@
         <property key="default-char-type" value="true"/>
         <property key="define-macros" value=""/>
         <property key="disable-optimizations" value="true"/>
-        <property key="extra-include-directories" value=""/>
+        <property key="extra-include-directories" value="."/>
         <property key="favor-optimization-for" value="-speed,+space"/>
         <property key="garbage-collect-data" value="true"/>
         <property key="garbage-collect-functions" value="true"/>

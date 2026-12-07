@@ -106,6 +106,30 @@ FRESULT LOGGER_Start(void)
         return lastResult;
     }
 
+#if REQUIRE_CALIBRATION
+
+    if (!PH_IsCalibrated())
+    {
+        lastResult = FR_INVALID_PARAMETER;
+
+        UART_WriteString(
+            "Calibrate pH sensor first\r\n");
+
+        return lastResult;
+    }
+
+    if (!SOIL_IsCalibrated())
+    {
+        lastResult = FR_INVALID_PARAMETER;
+
+        UART_WriteString(
+            "Calibrate soil sensor first\r\n");
+
+        return lastResult;
+    }
+
+#endif
+
     // Check file system
     if (!FILE_IsMounted())
     {

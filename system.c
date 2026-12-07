@@ -49,32 +49,38 @@ static void OSCILLATOR_Init(void)
 // Public system initialization function
 void SYSTEM_Init(void)
 {
+    // Initialize system clock
     OSCILLATOR_Init();
-    
+
+    // Initialize hardware peripherals
     GPIO_Init();
-    
+
     UART_Init();
 
     ADC_Init();
 
-    PH_Init();
-    
-    SOIL_Init();
-    
-    DHT11_Init();
-    
     SPI_Init();
-    
+
     TIMER_Init();
-    
+
+    // Initialize sensor drivers
+    PH_Init();
+
+    SOIL_Init();
+
+    DHT11_Init();
+
+    // Initialize software clock
     DATETIME_Init();
 
+    // Initialize storage modules
     FILE_Init();
 
     LOGGER_Init();
 
+    // Initialize persistent memory
     EEPROM_Init();
 
+    // Restore saved sensor calibration
     CALIBRATION_Init();
-
 }

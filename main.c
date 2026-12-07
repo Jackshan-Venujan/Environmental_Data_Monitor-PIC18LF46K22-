@@ -1,4 +1,6 @@
+#include "config.h"
 #include "system.h"
+#include "gpio.h"
 #include "uart.h"
 #include "adc.h"
 #include "ph_sensor.h"
@@ -15,8 +17,13 @@
 
 #include <stdio.h>
 
+static bool systemError = false;
+static uint32_t lastLEDTime = 0UL;
+
+#if ENABLE_TEST_COMMANDS
 // Temporary SD card sector test buffer
 static uint8_t sdSectorBuffer[SD_SECTOR_SIZE];
+#endif
 
 // =====================================
 // Check whether character is a digit
@@ -119,6 +126,121 @@ static bool ParseDateTime(
     return true;
 }
 
+static void APP_PrintMenu(void)
+{
+    UART_WriteString(
+        "\r\n"
+        "================================\r\n"
+        " ENVIRONMENTAL DATA MONITOR\r\n"
+        " PIC18LF46K22\r\n"
+        "================================\r\n"
+
+        "\r\n--- SENSOR MONITORING ---\r\n"
+        "M: Start monitoring\r\n"
+        "S: Stop monitoring\r\n"
+
+        "\r\n--- DATE AND TIME ---\r\n"
+        "T: Set date and time\r\n"
+        "G: Display date and time\r\n"
+
+        "\r\n--- SENSOR CALIBRATION ---\r\n"
+        "4: Capture pH 4\r\n"
+        "7: Capture pH 7\r\n"
+        "C: Apply pH calibration\r\n"
+        "D: Capture dry soil\r\n"
+        "W: Capture wet soil\r\n"
+        "K: Apply soil calibration\r\n"
+        "H: Calibration status\r\n"
+
+        "\r\n--- EEPROM ---\r\n"
+        "J: Save calibration\r\n"
+        "O: Restore calibration\r\n"
+        "Z: Clear saved calibration\r\n"
+
+        "\r\n--- SD CARD ---\r\n"
+        "I: Initialize SD card\r\n"
+        "Q: SD card status\r\n"
+        "F: Mount file system\r\n"
+        "U: Unmount file system\r\n"
+
+        "\r\n--- DATA LOGGING ---\r\n"
+        "B: Begin logging\r\n"
+        "E: End logging\r\n"
+        "N: Logging status\r\n"
+
+        "\r\n--- SYSTEM ---\r\n"
+        "Y: Clear error indication\r\n"
+        "?: Display menu\r\n");
+
+#if ENABLE_TEST_COMMANDS
+
+    UART_WriteString(
+        "\r\n--- DEVELOPMENT TESTS ---\r\n"
+        "P: SPI loopback test\r\n"
+        "R: Read SD sector\r\n"
+        "X: Create test file\r\n"
+        "A: Append test file\r\n"
+        "L: Read test file\r\n"
+        "V: Test CSV record\r\n");
+
+#endif
+
+    UART_WriteString(
+        "================================\r\n");
+}
+
+static void APP_UpdateLED(void)
+{
+    uint32_t interval;
+
+    // Highest priority: system error
+    if (systemError)
+    {
+        interval = LED_ERROR_INTERVAL_MS;
+    }
+
+    // Automatic logging active
+    else if (LOGGER_IsRunning())
+    {
+        interval = LED_LOGGING_INTERVAL_MS;
+    }
+
+    // SD card mounted and ready
+    else if (FILE_IsMounted())
+    {
+        LED_ON();
+
+        return;
+    }
+
+    // System idle
+    else
+    {
+        interval = LED_IDLE_INTERVAL_MS;
+    }
+
+    // Non-blocking LED control
+    if (TIMER_HasElapsed(
+            lastLEDTime,
+            interval))
+    {
+        lastLEDTime = TIMER_GetMillis();
+
+        LED_TOGGLE();
+    }
+}
+
+static void APP_CheckLoggerError(void)
+{
+    if (!LOGGER_IsRunning())
+    {
+        if (LOGGER_GetLastResult() != FR_OK)
+        {
+            systemError = true;
+        }
+    }
+}
+
 void main(void)
 { 
     // Date and time variables
@@ -165,16 +287,19 @@ void main(void)
 
     // Monitoring control
     bool monitoring = true;
+    bool loggerWasRunning = false;
 
     // Hardware timer reference
     uint32_t lastMonitorTime = 0UL;
 
     char buffer[80];
 
-    // SPI test variable
+#if ENABLE_TEST_COMMANDS
     uint8_t spiReceived;
-    
     uint16_t sdIndex;
+    char fileReadBuffer[FILE_READ_BUFFER_SIZE];
+    UINT fileBytesRead = 0U;
+#endif
     
     // SD card variables
     SD_Status_t sdStatus;
@@ -182,66 +307,13 @@ void main(void)
     
     FRESULT fsResult;
 
-    char fileReadBuffer[FILE_READ_BUFFER_SIZE];
-    UINT fileBytesRead = 0U;
-
-    // Initialize microcontroller
+    // Initialize complete system without accessing the SD card.
     SYSTEM_Init();
     lastMonitorTime = TIMER_GetMillis();
-    
-    // Temporary simulator address test
-    //SD_AddressTest();
+    lastLEDTime = lastMonitorTime;
 
-    // Temporary simulator test
-    sdStatus = SD_WriteSector(0UL, sdSectorBuffer);
-
-    lastMonitorTime = TIMER_GetMillis();
-
-    UART_WriteString("\r\n");
-    UART_WriteString("Environmental Data Logger\r\n");
-    UART_WriteString("[INFO] System initialized\r\n");
-    UART_WriteString("[INFO] UART initialized\r\n");
-    UART_WriteString("[INFO] ADC initialized\r\n");
-    UART_WriteString("[INFO] pH sensor initialized\r\n");
-    UART_WriteString("[INFO] Soil sensor initialized\r\n");
-    UART_WriteString("[INFO] DHT11 initialized\r\n");
-    UART_WriteString("[INFO] Timer2 initialized\r\n");
-    UART_WriteString("[INFO] Date and time initialized\r\n");
-    UART_WriteString("[INFO] Use T to set date and time\r\n");
-    UART_WriteString("[INFO] SPI initialized\r\n");
-
-    // Display available commands
-    UART_WriteString(
-        "\r\nAvailable commands:\r\n"
-        "S: Stop monitoring\r\n"
-        "M: Start monitoring\r\n"
-        "4: Capture pH 4 voltage\r\n"
-        "7: Capture pH 7 voltage\r\n"
-        "C: Apply pH calibration\r\n"
-        "D: Capture dry soil ADC\r\n"
-        "W: Capture wet soil ADC\r\n"
-        "K: Apply soil calibration\r\n"
-        "T: Set date and time\r\n"
-        "G: Get date and time\r\n"
-        "P: Test SPI loopback (SD disconnected)\r\n"
-        "I: Initialize SD card\r\n"
-        "Q: Check SD card status\r\n"
-        "R: Read SD card sector 0\r\n"
-        "F: Mount FAT file system\r\n"
-        "U: Unmount FAT file system\r\n"
-        "X: Create and write test file\r\n"
-        "A: Append data to test file\r\n"
-        "L: Read test file\r\n"
-        "V: Test CSV data logging\r\n"
-        "B: Begin automatic data logging\r\n"
-        "E: End automatic data logging\r\n"
-        "N: Display logging status\r\n"
-        "J: Save calibration to EEPROM\r\n"
-        "O: Restore calibration from EEPROM\r\n"
-        "Z: Clear saved calibration\r\n"
-        "H: Display calibration status\r\n"
-        "\r\n"
-    );
+    UART_WriteString("\r\nSystem initialized\r\n");
+    APP_PrintMenu();
 
     // Main application loop
     while (1)
@@ -251,6 +323,14 @@ void main(void)
 
         // Execute automatic logging task
         LOGGER_Update();
+
+        if (loggerWasRunning && !LOGGER_IsRunning())
+        {
+            APP_CheckLoggerError();
+        }
+        loggerWasRunning = LOGGER_IsRunning();
+
+        APP_UpdateLED();
 
         // =====================================
         // 1. Process UART commands
@@ -576,6 +656,7 @@ void main(void)
                     break;
 
                 // SPI communication test
+#if ENABLE_TEST_COMMANDS
                 case 'P':
                 case 'p':
 
@@ -633,6 +714,8 @@ void main(void)
                 // Initialize SD card
                 // =====================================
 
+#endif
+
                 case 'I':
                 case 'i':
 
@@ -674,6 +757,8 @@ void main(void)
                     }
                     else
                     {
+                        systemError = true;
+
                         UART_WriteString(
                             "SD card initialization failed\r\n");
 
@@ -758,6 +843,7 @@ void main(void)
                 // Read SD card sector 0
                 // =====================================
 
+#if ENABLE_TEST_COMMANDS
                 case 'R':
                 case 'r':
 
@@ -851,6 +937,8 @@ void main(void)
                 // Mount FAT file system
                 // =====================================
 
+#endif
+
                 case 'F':
                 case 'f':
 
@@ -860,11 +948,13 @@ void main(void)
 
                     if (fsResult == FR_OK)
                     {
+                        systemError = false;
                         UART_WriteString(
                             "File system mounted successfully\r\n");
                     }
                     else
                     {
+                        systemError = true;
                         snprintf(
                             buffer,
                             sizeof(buffer),
@@ -892,6 +982,7 @@ void main(void)
                     }
                     else
                     {
+                        systemError = true;
                         snprintf(
                             buffer,
                             sizeof(buffer),
@@ -903,6 +994,7 @@ void main(void)
 
                     break;
 
+#if ENABLE_TEST_COMMANDS
                 case 'X':
                 case 'x':
 
@@ -943,6 +1035,9 @@ void main(void)
 
                     break;
 
+#endif
+
+#if ENABLE_TEST_COMMANDS
                 case 'A':
                 case 'a':
 
@@ -982,6 +1077,9 @@ void main(void)
 
                     break;
 
+#endif
+
+#if ENABLE_TEST_COMMANDS
                 case 'L':
                 case 'l':
 
@@ -1033,6 +1131,9 @@ void main(void)
 
                     break;
 
+#endif
+
+#if ENABLE_TEST_COMMANDS
                 case 'V':
                 case 'v':
 
@@ -1072,6 +1173,8 @@ void main(void)
 
                     break;
 
+#endif
+
                 case 'B':
                 case 'b':
 
@@ -1081,6 +1184,7 @@ void main(void)
 
                     if (fsResult == FR_OK)
                     {
+                        systemError = false;
                         UART_WriteString(
                             "Automatic logging started\r\n");
 
@@ -1089,6 +1193,7 @@ void main(void)
                     }
                     else
                     {
+                        systemError = true;
                         snprintf(
                             buffer,
                             sizeof(buffer),
@@ -1162,6 +1267,7 @@ void main(void)
                     }
                     else
                     {
+                        systemError = true;
                         UART_WriteString(
                             "Calibration save failed\r\n");
                     }
@@ -1188,6 +1294,7 @@ void main(void)
                     }
                     else
                     {
+                        systemError = true;
                         UART_WriteString(
                             "No valid calibration found "
                             "or restore failed\r\n");
@@ -1218,6 +1325,7 @@ void main(void)
                     }
                     else
                     {
+                        systemError = true;
                         UART_WriteString(
                             "Calibration clear failed\r\n");
                     }
@@ -1273,6 +1381,22 @@ void main(void)
 
                     break;
 
+                case 'Y':
+                case 'y':
+
+                    systemError = false;
+
+                    UART_WriteString(
+                        "Error indication cleared\r\n");
+
+                    break;
+
+                case '?':
+
+                    APP_PrintMenu();
+
+                    break;
+
                 default:
 
                     break;
@@ -1284,6 +1408,7 @@ void main(void)
         // =====================================
 
         if (monitoring &&
+            !LOGGER_IsRunning() &&
             TIMER_HasElapsed(lastMonitorTime, DHT11_READ_INTERVAL_MS))
         {
             lastMonitorTime = TIMER_GetMillis();
