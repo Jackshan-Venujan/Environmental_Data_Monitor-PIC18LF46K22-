@@ -17,6 +17,7 @@
       <itemPath>spi.h</itemPath>
       <itemPath>sd_card.h</itemPath>
       <itemPath>file_manager.h</itemPath>
+      <itemPath>csv_logger.h</itemPath>
       <itemPath>../../OneDrive/Desktop/boffo systems/ff16/source/diskio.h</itemPath>
       <itemPath>../../OneDrive/Desktop/boffo systems/ff16/source/ff.h</itemPath>
       <itemPath>../../OneDrive/Desktop/boffo systems/ff16/source/ffconf.h</itemPath>
@@ -41,6 +42,7 @@
       <itemPath>spi.c</itemPath>
       <itemPath>sd_card.c</itemPath>
       <itemPath>file_manager.c</itemPath>
+      <itemPath>csv_logger.c</itemPath>
       <itemPath>../../OneDrive/Desktop/boffo systems/ff16/source/diskio.c</itemPath>
       <itemPath>../../OneDrive/Desktop/boffo systems/ff16/source/ff.c</itemPath>
     </logicalFolder>

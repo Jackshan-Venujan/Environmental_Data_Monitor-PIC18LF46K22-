@@ -9,6 +9,7 @@
 #include "spi.h"
 #include "sd_card.h"
 #include "file_manager.h"
+#include "csv_logger.h"
 
 #include <stdio.h>
 
@@ -229,6 +230,7 @@ void main(void)
         "X: Create and write test file\r\n"
         "A: Append data to test file\r\n"
         "L: Read test file\r\n"
+        "V: Test CSV data logging\r\n"
         "\r\n"
     );
 
@@ -893,6 +895,36 @@ void main(void)
                             buffer,
                             sizeof(buffer),
                             "Read failed. Error: %u\r\n",
+                            (unsigned int)fsResult);
+
+                        UART_WriteString(buffer);
+                    }
+
+                    break;
+
+                case 'V':
+                case 'v':
+
+                    monitoring = false;
+
+                    fsResult = CSV_Append(
+                        "2026-12-07 09:00:00",
+                        "7.02",
+                        "66.35",
+                        "28.0",
+                        "65.0");
+
+                    if (fsResult == FR_OK)
+                    {
+                        UART_WriteString(
+                            "CSV record saved successfully\r\n");
+                    }
+                    else
+                    {
+                        snprintf(
+                            buffer,
+                            sizeof(buffer),
+                            "CSV error: %u\r\n",
                             (unsigned int)fsResult);
 
                         UART_WriteString(buffer);
